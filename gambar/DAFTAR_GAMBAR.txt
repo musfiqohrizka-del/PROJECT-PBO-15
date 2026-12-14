@@ -1,0 +1,34 @@
+Taruh file gambar di folder ini dengan nama persis seperti di bawah.
+Format boleh .png / .jpg / .jpeg / .gif (nama dasarnya harus sama).
+Saran ukuran: sekitar 300x300 px.
+
+Kulit pisang                 -> kulit_pisang.png
+Botol plastik                -> botol_plastik.png
+Baterai bekas                -> baterai_bekas.png
+Sisa nasi                    -> sisa_nasi.png
+Kaleng minuman               -> kaleng_minuman.png
+Lampu neon bekas             -> lampu_neon_bekas.png
+Daun kering                  -> daun_kering.png
+Kantong plastik              -> kantong_plastik.png
+Obat kedaluwarsa             -> obat_kedaluwarsa.png
+Kulit jeruk                  -> kulit_jeruk.png
+Ampas kopi                   -> ampas_kopi.png
+Kardus bekas                 -> kardus_bekas.png
+Pecahan kaca                 -> pecahan_kaca.png
+Aki bekas                    -> aki_bekas.png
+Tulang ayam                  -> tulang_ayam.png
+Cat tembok sisa              -> cat_tembok_sisa.png
+Styrofoam                    -> styrofoam.png
+Sayuran busuk                -> sayuran_busuk.png
+Pestisida kemasan            -> pestisida_kemasan.png
+Karet ban bekas              -> karet_ban_bekas.png
+Termometer raksa             -> termometer_raksa.png
+Cangkang telur               -> cangkang_telur.png
+Kemasan sachet               -> kemasan_sachet.png
+Tinta printer bekas          -> tinta_printer_bekas.png
+Serbuk gergaji               -> serbuk_gergaji.png
+Kaleng semprot (pylox)       -> kaleng_semprot_pylox.png
+Kain perca sintetis          -> kain_perca_sintetis.png
+Pembersih lantai kimia       -> pembersih_lantai_kimia.png
+Tempurung kelapa             -> tempurung_kelapa.png
+Mainan plastik rusak         -> mainan_plastik_rusak.png
