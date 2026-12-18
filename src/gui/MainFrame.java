@@ -29,7 +29,6 @@ public class MainFrame extends JFrame {
         ganti(new LoginPanel(this));
     }
 
-    /** Polymorphism: menu yang tampil tergantung tipe objek penggunaAktif. */
     public void keMenu() {
         ganti(penggunaAktif.tampilkanMenu(this));
     }

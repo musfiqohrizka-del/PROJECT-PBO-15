@@ -18,7 +18,6 @@ public class SkorDAO {
         }
     }
 
-    /** 10 skor tertinggi. Kolom: Nama, Level, Skor, Benar, Salah, Waktu. */
     public static List<Object[]> leaderboard() throws SQLException {
         String sql = "SELECT p.nama, s.level, s.skor, s.benar, s.salah, s.waktu "
                    + "FROM skor s JOIN pengguna p ON p.id = s.pengguna_id "
@@ -37,7 +36,6 @@ public class SkorDAO {
         return data;
     }
 
-        /** Leaderboard 10 teratas. level = 0 berarti semua level. */
     public static List<Object[]> leaderboard(int level) throws SQLException {
         String sql = "SELECT p.nama, s.level, s.skor, s.benar, s.salah, s.waktu "
                 + "FROM skor s JOIN pengguna p ON p.id = s.pengguna_id "
@@ -58,7 +56,6 @@ public class SkorDAO {
         return data;
     }
 
-    /** 10 permainan terakhir milik satu pemain. */
     public static List<Object[]> riwayat(int penggunaId) throws SQLException {
         String sql = "SELECT level, skor, benar, salah, waktu FROM skor "
                 + "WHERE pengguna_id=? ORDER BY waktu DESC, id DESC LIMIT 10";
@@ -75,7 +72,6 @@ public class SkorDAO {
         return data;
     }
 
-    /** {jumlah main, skor tertinggi, total skor} */
     public static int[] statistik(int penggunaId) throws SQLException {
         String sql = "SELECT COUNT(*), COALESCE(MAX(skor),0), COALESCE(SUM(skor),0) FROM skor WHERE pengguna_id=?";
         try (Connection c = Koneksi.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -86,7 +82,7 @@ public class SkorDAO {
             }
         }
     }
-    /** Level tertinggi yang sudah terbuka untuk pemain ini (minimal 1). */
+   
     public static int levelTerbuka(int penggunaId) throws SQLException {
         String sql = "SELECT level, MAX(benar) FROM skor WHERE pengguna_id=? GROUP BY level";
         java.util.Map<Integer, Integer> terbaik = new java.util.HashMap<>();

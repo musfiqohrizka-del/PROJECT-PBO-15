@@ -6,7 +6,6 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.JTableHeader;
 
-/** Helper tampilan supaya semua panel konsisten. */
 public class UI {
     public static final Color BG = new Color(232, 245, 233);
     public static final Color HIJAU = new Color(46, 125, 50);
@@ -17,7 +16,6 @@ public class UI {
     public static final Color ABU = new Color(97, 97, 97);
     public static final Color GELAP = new Color(27, 60, 33);
 
-    /** Tombol bulat + bayangan + efek hover. */
     private static class TombolBulat extends JButton {
         private boolean hover = false;
 
@@ -59,7 +57,7 @@ public class UI {
     public static JButton tombol(String teks, Color warna, ActionListener aksi) {
         return new TombolBulat(teks, warna, aksi);
     }
-    /** Tombol besar dengan ikon di atas dan teks di bawah. */
+   
     public static JButton ubin(String teks, Icon ikon, Color warna, ActionListener aksi) {
         JButton b = new TombolBulat(teks, warna, aksi);
         b.setIcon(ikon);
@@ -84,7 +82,6 @@ public class UI {
         return p;
     }
 
-    /** Kartu putih dengan sudut membulat dan bayangan. */
     public static JPanel kartu(LayoutManager lm) {
         JPanel p = new JPanel(lm) {
             @Override
@@ -116,7 +113,6 @@ public class UI {
         h.setReorderingAllowed(false);
     }
 
-    /** Menu: ilustrasi tong + judul, ubin 2 kolom, tombol terakhir (logout) di bawah. */
     public static JPanel buatMenu(String judul, String sub, JButton... tombol) {
         JPanel p = panelDasar();
 

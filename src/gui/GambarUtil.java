@@ -6,11 +6,9 @@ import java.io.File;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
-/** Memuat gambar dari folder "gambar/" (di folder project). */
 public class GambarUtil {
     public static final String FOLDER = "gambar";
 
-    /** Cari file; kalau ekstensi beda (mis. .jpg vs .png) tetap dicoba. */
     public static File cari(String nama) {
         if (nama == null || nama.trim().isEmpty()) return null;
         File f = new File(FOLDER, nama.trim());
@@ -23,7 +21,6 @@ public class GambarUtil {
         return null;
     }
 
-    /** Muat & skalakan gambar (proporsional). Return null kalau tidak ada. */
     public static ImageIcon muat(String nama, int maxW, int maxH) {
         File f = cari(nama);
         if (f == null) return null;

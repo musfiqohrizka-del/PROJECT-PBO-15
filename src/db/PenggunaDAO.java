@@ -19,7 +19,6 @@ public class PenggunaDAO {
         }
     }
 
-    /** Return Pemain/Admin sesuai role, atau null jika login gagal. */
     public static Pengguna login(String username, String password) throws SQLException {
         String sql = "SELECT id, username, nama, role FROM pengguna WHERE username=? AND password=?";
         try (Connection c = Koneksi.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -35,7 +34,6 @@ public class PenggunaDAO {
         }
     }
 
-    /** Daftar akun baru (selalu sebagai PEMAIN). false jika username sudah dipakai. */
     public static boolean daftar(String username, String password, String nama) throws SQLException {
         String sql = "INSERT INTO pengguna (username, password, nama, role) VALUES (?,?,?,'PEMAIN')";
         try (Connection c = Koneksi.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -48,7 +46,7 @@ public class PenggunaDAO {
             return false;
         }
     }
-    /** Ubah password. Return false kalau password lama salah. */
+   
     public static boolean ubahPassword(int id, String lama, String baru) throws SQLException {
         String sql = "UPDATE pengguna SET password=? WHERE id=? AND password=?";
         try (Connection c = Koneksi.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {

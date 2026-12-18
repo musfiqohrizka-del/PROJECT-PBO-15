@@ -1,6 +1,5 @@
 package model;
 
-/** Implementasi interface DapatDinilai untuk satu sesi permainan. */
 public class SesiGame implements DapatDinilai {
     private int skor, benar, salah;
 

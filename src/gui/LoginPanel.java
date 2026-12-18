@@ -23,7 +23,6 @@ public class LoginPanel extends LatarPanel {
         JPanel kartu = UI.kartu(new BorderLayout(20, 0));
         kartu.setPreferredSize(new Dimension(740, 420));
 
-        // ===== kiri: panel ilustrasi =====
         JPanel kiri = new JPanel(new GridBagLayout()) {
             @Override
             protected void paintComponent(Graphics g) {
@@ -53,7 +52,6 @@ public class LoginPanel extends LatarPanel {
         kiri.add(st, k);
         kartu.add(kiri, BorderLayout.WEST);
 
-        // ===== kanan: form =====
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
         GridBagConstraints g = new GridBagConstraints();

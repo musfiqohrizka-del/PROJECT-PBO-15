@@ -3,7 +3,6 @@ package gui;
 import java.awt.*;
 import javax.swing.Icon;
 
-/** Ikon & ilustrasi yang digambar lewat kode (tanpa file gambar). */
 public class IkonUtil {
 
     private interface Lukis { void gambar(Graphics2D g); }
@@ -44,12 +43,10 @@ public class IkonUtil {
         g.drawLine(62, 36, 60, 82);
     }
 
-    /** Satu tong sampah berwarna. */
     public static Icon tong(Color warna, int u) {
         return kotak(u, g -> gambarTong(g, warna));
     }
 
-    /** Tiga tong: organik (hijau), anorganik (biru), B3 (merah). */
     public static Icon tigaTong(int lebar) {
         return buat(lebar, lebar / 3, 300, 100, g -> {
             gambarTong(g, UI.HIJAU);

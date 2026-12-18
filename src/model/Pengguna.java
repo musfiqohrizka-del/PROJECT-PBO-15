@@ -3,7 +3,6 @@ package model;
 import gui.MainFrame;
 import javax.swing.JPanel;
 
-/** INHERITANCE: class induk Pengguna. */
 public abstract class Pengguna {
     protected int id;
     protected String username;
@@ -17,7 +16,6 @@ public abstract class Pengguna {
 
     public abstract String getRole();
 
-    /** POLYMORPHISM: tiap subclass menampilkan menu yang berbeda. */
     public abstract JPanel tampilkanMenu(MainFrame frame);
 
     public int getId() { return id; }

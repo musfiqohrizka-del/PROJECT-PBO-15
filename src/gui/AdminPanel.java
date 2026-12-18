@@ -11,7 +11,6 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableModel;
 import model.Sampah;
 
-/** CRUD data sampah oleh Admin (termasuk gambar). */
 public class AdminPanel extends LatarPanel {
     private final MainFrame frame;
     private final DefaultTableModel model;
@@ -44,12 +43,10 @@ public class AdminPanel extends LatarPanel {
         });
         add(new JScrollPane(tabel), BorderLayout.CENTER);
 
-        // preview gambar di kanan
         lblPreview.setPreferredSize(new Dimension(160, 160));
         lblPreview.setBorder(BorderFactory.createTitledBorder("Preview"));
         add(lblPreview, BorderLayout.EAST);
 
-        // form
         JPanel gambarPanel = new JPanel(new BorderLayout(4, 0));
         gambarPanel.setOpaque(false);
         gambarPanel.add(tfGambar, BorderLayout.CENTER);
@@ -87,7 +84,6 @@ public class AdminPanel extends LatarPanel {
         muatData();
     }
 
-    /** Pilih file gambar, lalu otomatis disalin ke folder gambar/. */
     private void pilihGambar() {
         JFileChooser fc = new JFileChooser();
         fc.setFileFilter(new FileNameExtensionFilter("Gambar (png, jpg, gif)", "png", "jpg", "jpeg", "gif"));
