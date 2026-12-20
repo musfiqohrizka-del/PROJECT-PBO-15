@@ -46,7 +46,7 @@ public class PenggunaDAO {
             return false;
         }
     }
-   
+
     public static boolean ubahPassword(int id, String lama, String baru) throws SQLException {
         String sql = "UPDATE pengguna SET password=? WHERE id=? AND password=?";
         try (Connection c = Koneksi.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
