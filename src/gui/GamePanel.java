@@ -39,7 +39,6 @@ public class GamePanel extends LatarPanel {
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(15, 25, 15, 25));
 
-        // ===== header: info + bar waktu =====
         Font f = new Font("SansSerif", Font.BOLD, 17);
         lblLevel.setText("Level " + level + " - " + LevelConfig.namaTingkat(level));
         JPanel info = new JPanel(new GridLayout(1, 3, 10, 0));

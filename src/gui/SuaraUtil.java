@@ -33,7 +33,7 @@ public class SuaraUtil {
         int n = (int) (sr * ms / 1000);
         byte[] b = new byte[n * 2];
         for (int i = 0; i < n; i++) {
-            double env = Math.min(1.0, Math.min(i, n - i) / (sr * 0.01));   // fade in/out
+            double env = Math.min(1.0, Math.min(i, n - i) / (sr * 0.01));   
             short s = (short) (Math.sin(2 * Math.PI * hz * i / sr) * 0.4 * env * Short.MAX_VALUE);
             b[2 * i] = (byte) (s & 0xff);
             b[2 * i + 1] = (byte) ((s >> 8) & 0xff);
