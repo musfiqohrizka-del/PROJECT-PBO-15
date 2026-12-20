@@ -83,20 +83,40 @@ public class SkorDAO {
         }
     }
    
+
     public static int levelTerbuka(int penggunaId) throws SQLException {
         String sql = "SELECT level, MAX(benar) FROM skor WHERE pengguna_id=? GROUP BY level";
-        java.util.Map<Integer, Integer> terbaik = new java.util.HashMap<>();
+        ArrayList<Integer> terbaik = new ArrayList<>();
+
+        for (int i = 0; i <= LevelConfig.JUMLAH_LEVEL; i++) {
+            terbaik.add(0);
+        }
+
         try (Connection c = Koneksi.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, penggunaId);
+
             try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) terbaik.put(rs.getInt(1), rs.getInt(2));
+                while (rs.next()) {
+                    int level = rs.getInt(1);
+                    int benar = rs.getInt(2);
+
+                    if (level >= 1 && level <= LevelConfig.JUMLAH_LEVEL) {
+                        terbaik.set(level, benar);
+                    }
+                }
             }
         }
+
         int terbuka = 1;
+
         for (int lv = 1; lv < LevelConfig.JUMLAH_LEVEL; lv++) {
-            if (terbaik.getOrDefault(lv, 0) >= LevelConfig.minimalBenar(lv)) terbuka = lv + 1;
-            else break;
+            if (terbaik.get(lv) >= LevelConfig.minimalBenar(lv)) {
+                terbuka = lv + 1;
+            } else {
+                break;
+            }
         }
+
         return terbuka;
     }
 }
