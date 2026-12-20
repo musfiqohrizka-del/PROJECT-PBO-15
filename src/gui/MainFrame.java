@@ -9,7 +9,7 @@ public class MainFrame extends JFrame {
     private Pengguna penggunaAktif;
 
     public MainFrame() {
-        super("Pilah Sampah - Game Edukasi");
+        super("PilahYuk! - Game Edukasi");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(960, 740);   
         setLocationRelativeTo(null);

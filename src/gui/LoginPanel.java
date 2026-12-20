@@ -40,7 +40,7 @@ public class LoginPanel extends LatarPanel {
         k.insets = new Insets(6, 10, 6, 10);
         k.gridy = 0;
         kiri.add(new JLabel(IkonUtil.tigaTong(210)), k);
-        JLabel t = new JLabel("Pilah Sampah");
+        JLabel t = new JLabel("PilahYuk!");
         t.setFont(new Font("SansSerif", Font.BOLD, 30));
         t.setForeground(Color.WHITE);
         k.gridy = 1;
