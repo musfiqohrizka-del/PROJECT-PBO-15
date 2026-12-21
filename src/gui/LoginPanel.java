@@ -45,11 +45,17 @@ public class LoginPanel extends LatarPanel {
         t.setForeground(Color.WHITE);
         k.gridy = 1;
         kiri.add(t, k);
-        JLabel st = new JLabel("<html><center>Belajar membedakan<br>Organik, Anorganik, dan B3</center></html>");
+        JLabel st = new JLabel("Belajar membedakan");
         st.setFont(new Font("SansSerif", Font.PLAIN, 15));
         st.setForeground(Color.WHITE);
         k.gridy = 2;
         kiri.add(st, k);
+
+        JLabel st2 = new JLabel("Organik, Anorganik, dan B3");
+        st2.setFont(new Font("SansSerif", Font.PLAIN, 15));
+        st2.setForeground(Color.WHITE);
+        k.gridy = 3;
+        kiri.add(st2, k);
         kartu.add(kiri, BorderLayout.WEST);
 
         JPanel form = new JPanel(new GridBagLayout());
