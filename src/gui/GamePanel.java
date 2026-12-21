@@ -15,7 +15,7 @@ public class GamePanel extends LatarPanel {
     private final int level;
     private final int durasi;
     private final List<Sampah> soal;
-    private final SesiGame sesi = new SesiGame();   
+    private final SesiGame sesi = new SesiGame();
     private TimerWorker timer;
     private int index = 0;
     private boolean sudahJawab = false, selesai = false;
@@ -27,6 +27,7 @@ public class GamePanel extends LatarPanel {
     private final JLabel lblNama = new JLabel("", SwingConstants.CENTER);
     private final JLabel lblGambar = new JLabel("", SwingConstants.CENTER);
     private final JLabel lblFeedback = new JLabel(" ", SwingConstants.CENTER);
+    private final JTextArea txtPenjelasan = new JTextArea();
     private final JProgressBar barWaktu = new JProgressBar();
     private final JButton[] btnKat = new JButton[3];
     private JButton btnLanjut;
@@ -68,13 +69,27 @@ public class GamePanel extends LatarPanel {
         JLabel tanya = new JLabel("Sampah apakah ini?", SwingConstants.CENTER);
         tanya.setFont(new Font("SansSerif", Font.PLAIN, 18));
         lblNama.setFont(new Font("SansSerif", Font.BOLD, 30));
-        lblFeedback.setFont(new Font("SansSerif", Font.PLAIN, 16));
-        lblFeedback.setPreferredSize(new Dimension(100, 70));
+        lblFeedback.setFont(new Font("SansSerif", Font.BOLD, 16));
         lblGambar.setPreferredSize(new Dimension(100, 180));
+
+        txtPenjelasan.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        txtPenjelasan.setEditable(false);
+        txtPenjelasan.setFocusable(false);
+        txtPenjelasan.setLineWrap(true);
+        txtPenjelasan.setWrapStyleWord(true);
+        txtPenjelasan.setOpaque(false);
+        txtPenjelasan.setForeground(UI.GELAP);
+
+        JPanel feedback = new JPanel(new BorderLayout(0, 2));
+        feedback.setOpaque(false);
+        feedback.setPreferredSize(new Dimension(100, 80));
+        feedback.add(lblFeedback, BorderLayout.NORTH);
+        feedback.add(txtPenjelasan, BorderLayout.CENTER);
+
         JPanel bawahKartu = new JPanel(new BorderLayout(0, 4));
         bawahKartu.setOpaque(false);
         bawahKartu.add(lblNama, BorderLayout.NORTH);
-        bawahKartu.add(lblFeedback, BorderLayout.CENTER);
+        bawahKartu.add(feedback, BorderLayout.CENTER);
         kartu.add(tanya, BorderLayout.NORTH);
         kartu.add(lblGambar, BorderLayout.CENTER);
         kartu.add(bawahKartu, BorderLayout.SOUTH);
@@ -130,6 +145,7 @@ public class GamePanel extends LatarPanel {
         }
         lblFeedback.setText(" ");
         lblFeedback.setIcon(null);
+        txtPenjelasan.setText("");
         for (JButton b : btnKat) b.setEnabled(true);
         btnLanjut.setEnabled(false);
     }
@@ -144,12 +160,14 @@ public class GamePanel extends LatarPanel {
 
         if (benar) {
             SuaraUtil.benar();
-            lblFeedback.setText("<html><center><b style='color:green'>Benar! +"
-                + DapatDinilai.POIN_BENAR + " poin</b></center></html>");
+            lblFeedback.setForeground(new Color(46, 125, 50));
+            lblFeedback.setText("Benar! +" + DapatDinilai.POIN_BENAR + " poin");
+            txtPenjelasan.setText("");
         } else {
             SuaraUtil.salah();
-            lblFeedback.setText("<html><center><b style='color:red'>Salah!</b> " + s.getNama()
-                + " termasuk <b>" + s.getKategori() + "</b>.<br>" + s.getPenjelasan() + "</center></html>");
+            lblFeedback.setForeground(new Color(198, 40, 40));
+            lblFeedback.setText("Salah! " + s.getNama() + " termasuk " + s.getKategori() + ".");
+            txtPenjelasan.setText(s.getPenjelasan());
         }
         lblFeedback.setIcon(benar ? IkonUtil.centang(32) : IkonUtil.silang(32));
         for (JButton b : btnKat) b.setEnabled(false);
