@@ -39,8 +39,7 @@ public class LevelPanel extends LatarPanel {
                 default: warna = UI.UNGU;
             }
             String info = buka ? LevelConfig.jumlahSoal(lv) + " soal / " + LevelConfig.waktu(lv) + " dtk" : "Terkunci";
-            String teks = "<html><center><b>Level " + lv + "</b><br>" + LevelConfig.namaTingkat(lv)
-                + "<br><small>" + info + "</small></center></html>";
+            String teks = "Level " + lv + " - " + LevelConfig.namaTingkat(lv) + " (" + info + ")";
             JButton b = UI.ubin(teks, buka ? IkonUtil.mulai(34) : IkonUtil.gembok(34), warna, e -> mulai(level));
             b.setEnabled(buka);
             grid.add(b);

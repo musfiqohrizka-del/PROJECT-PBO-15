@@ -21,14 +21,20 @@ public class HasilPanel extends LatarPanel {
         kartu.add(atas, BorderLayout.NORTH);
 
         String pesan;
+        Color warnaPesan;
         if (lulus) {
+            warnaPesan = new Color(0, 128, 0); // hijau
             pesan = level < LevelConfig.JUMLAH_LEVEL
-                ? "<font color='green'>Selamat! Level " + (level + 1) + " terbuka.</font>"
-                : "<font color='green'>Hebat! Semua level sudah selesai!</font>";
+                ? "Selamat! Level " + (level + 1) + " terbuka."
+                : "Hebat! Semua level sudah selesai!";
         } else {
-            pesan = "<font color='red'>Butuh minimal " + LevelConfig.minimalBenar(level)
-                + " jawaban benar untuk membuka level berikutnya.</font>";
+            warnaPesan = Color.RED; // merah
+            pesan = "Butuh minimal " + LevelConfig.minimalBenar(level)
+                + " jawaban benar untuk membuka level berikutnya.";
         }
+
+        JLabel lblPesan = label(pesan, 15);
+        lblPesan.setForeground(warnaPesan);
 
         JPanel info = new JPanel(new GridLayout(5, 1, 4, 4));
         info.setOpaque(false);
@@ -36,7 +42,7 @@ public class HasilPanel extends LatarPanel {
         info.add(label("Skor: " + sesi.getSkor(), 40));
         info.add(label("Jawaban benar: " + sesi.getJumlahBenar(), 20));
         info.add(label("Jawaban salah: " + sesi.getJumlahSalah(), 20));
-        info.add(label("<html><center>" + pesan + "</center></html>", 15));
+        info.add(lblPesan);
         kartu.add(info, BorderLayout.CENTER);
 
         JPanel tombol = new JPanel(new GridLayout(1, 3, 10, 0));
